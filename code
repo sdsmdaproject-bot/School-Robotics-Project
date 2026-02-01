@@ -1,0 +1,50 @@
+connections
+{T1 pin1 → 3.3V
+T1 pin2 → A0 → 10kΩ → GND
+
+T2 pin1 → 3.3V
+T2 pin2 → A0 → 10kΩ → GND
+
+T3 pin1 → 3.3V
+T3 pin2 → A0 → 10kΩ → GND}
+
+Programe
+{// Pin definitions
+#define FLEX1 D1
+#define FLEX2 D2
+#define FLEX3 D5
+
+void setup() {
+  pinMode(FLEX1, OUTPUT);
+  pinMode(FLEX2, OUTPUT);
+  pinMode(FLEX3, OUTPUT);
+
+  digitalWrite(FLEX1, LOW);
+  digitalWrite(FLEX2, LOW);
+  digitalWrite(FLEX3, LOW);
+
+  Serial.begin(9600);
+  Serial.println("Flex Sensor Test Started");
+}
+
+// Function to read one flex sensor
+int readFlex(int pin){
+  digitalWrite(pin, HIGH);         // enable sensor
+  delayMicroseconds(200);          // stabilize
+  int value = analogRead(A0);      // read analog pin
+  digitalWrite(pin, LOW);          // disable sensor
+  return value;
+}
+
+void loop(){
+  int f1 = readFlex(FLEX1);
+  int f2 = readFlex(FLEX2);
+  int f3 = readFlex(FLEX3);
+
+  Serial.print("Flex1: "); Serial.print(f1);
+  Serial.print("  Flex2: "); Serial.print(f2);
+  Serial.print("  Flex3: "); Serial.println(f3);
+
+  delay(200);  // small delay to see stable values
+}
+}
