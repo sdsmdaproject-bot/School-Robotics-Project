@@ -1,0 +1,15 @@
+What not to do with flex sensor-:
+
+1. Mechanical Stress and Bending
+Do not bend in the wrong direction: Most flex sensors are unidirectional. You should only bend them away from the conductive ink layer (the side with the stripes or text). Bending in the opposite direction can cause permanent damage or provide zero data.
+Avoid bending at the base: The area where the pins are crimped is extremely fragile. Bending too close to this "foot" often causes the leads to pop out or the substrate to kink and fail.
+No sharp creases: Never fold or create a sharp crease in the sensor. It is designed for a gradual radius; sharp bends can crack the internal conductive traces.
+Do not over-flex: Most standard sensors are rated for up to a 90-degree bend. Bending beyond this limit risks structural failure.
+Avoid prolonged bending: Keeping the sensor in a bent state for a long time can lead to "set" or permanent deformation, reducing its accuracy. 
+2. Electrical Precautions
+Do not connect to high current: These are passive resistive devices. High current or high voltage (beyond the typical 3.3V–5V range) can generate excessive heat and melt the plastic substrate.
+Do not skip the voltage divider: You cannot connect a flex sensor directly to a digital pin to get a reading. It requires a fixed resistor (typically 10kΩ to 47kΩ) to create a voltage divider circuit for microcontrollers like Arduino to read. 
+3. Handling and Environment
+Do not cut or trim: Trimming the sensor can destroy the resistive layer and render it useless.
+Avoid high-heat soldering: If you must solder the pins, use a low temperature and keep contact under one second to avoid melting the resin holding the pins in place.
+Avoid extreme environments: Unprotected sensors should not be exposed to high humidity, moisture, or temperatures outside their typical operating range (roughly -45ºC to +80ºC). 
